@@ -1,0 +1,29 @@
+query MolecularProfilePopover($molecularProfileId: Int!) {
+  molecularProfile(id: $molecularProfileId) {
+    ...molecularProfilePopoverFields
+  }
+}
+
+fragment molecularProfilePopoverFields on MolecularProfile {
+  id
+  name
+  parsedName {
+    ...MolecularProfileParsedName
+  }
+  molecularProfileAliases
+  evidenceItems {
+    totalCount
+  }
+  assertions {
+    totalCount
+  }
+  revisions(status: NEW) {
+    totalCount
+  }
+  comments {
+    totalCount
+  }
+  flags(state: OPEN) {
+    totalCount
+  }
+}

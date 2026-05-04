@@ -1,0 +1,36 @@
+query VariantPopover($variantId: Int!) {
+  variant(id: $variantId) {
+    ...variantPopoverFields
+  }
+}
+
+fragment variantPopoverFields on VariantInterface {
+  id
+  name
+  variantAliases
+  ... on GeneVariant {
+    alleleRegistryId
+  }
+  ... on FusionVariant {
+    viccCompliantName
+  }
+  feature {
+    id
+    name
+    link
+    deprecated
+    flagged
+  }
+  molecularProfiles {
+    totalCount
+  }
+  revisions(status: NEW) {
+    totalCount
+  }
+  comments {
+    totalCount
+  }
+  flags(state: OPEN) {
+    totalCount
+  }
+}

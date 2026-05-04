@@ -1,0 +1,49 @@
+query DataReleases {
+  dataReleases {
+    ...Release
+  }
+}
+
+fragment Release on DataRelease {
+  name
+  featureTsv {
+    filename
+    path
+  }
+  variantTsv {
+    filename
+    path
+  }
+  variantGroupTsv {
+    filename
+    path
+  }
+  acceptedEvidenceTsv {
+    filename
+    path
+  }
+  acceptedAndSubmittedEvidenceTsv {
+    filename
+    path
+  }
+  molecularProfileTsv {
+    filename
+    path
+  }
+  acceptedAssertionTsv {
+    filename
+    path
+  }
+  acceptedAndSubmittedAssertionTsv {
+    filename
+    path
+  }
+  acceptedVariantsVcf {
+    filename
+    path
+  }
+  acceptedAndSubmittedVariantsVcf {
+    filename
+    path
+  }
+}

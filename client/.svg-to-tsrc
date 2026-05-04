@@ -1,0 +1,13 @@
+{
+  "conversionType": "constants",
+  "srcFiles": ["./src/assets/icons/.tmp/**/*.svg"],
+  "outputDirectory": "./src/app/generated",
+  "interfaceName": "CivicIconLiteral",
+  "delimiter": "CAMEL",
+  "typeName": "CivicIcon",
+  "generateType": true,
+  "generateTypeObject": true,
+  "prefix": "civic",
+  "fileName": "civic.icons",
+  "compileSources": true
+}

@@ -1,0 +1,111 @@
+query EvidenceBrowse(
+  $first: Int
+  $last: Int
+  $before: String
+  $after: String
+  $diseaseName: String
+  $therapyName: String
+  $id: Int
+  $description: String
+  $evidenceLevel: EvidenceLevel
+  $evidenceDirection: EvidenceDirection
+  $significance: EvidenceSignificance
+  $evidenceType: EvidenceType
+  $rating: Int
+  $variantOrigin: VariantOrigin
+  $variantId: Int
+  $molecularProfileId: Int
+  $assertionId: Int
+  $organizationId: [Int!]
+  $includeSubgroups: Boolean
+  $userId: Int
+  $sortBy: EvidenceSort
+  $phenotypeId: Int
+  $diseaseId: Int
+  $therapyId: Int
+  $sourceId: Int
+  $clinicalTrialId: Int
+  $molecularProfileName: String
+  $status: EvidenceStatusFilter
+) {
+  evidenceItems(
+    first: $first
+    last: $last
+    before: $before
+    after: $after
+    diseaseName: $diseaseName
+    therapyName: $therapyName
+    id: $id
+    description: $description
+    evidenceLevel: $evidenceLevel
+    evidenceDirection: $evidenceDirection
+    significance: $significance
+    evidenceType: $evidenceType
+    evidenceRating: $rating
+    variantOrigin: $variantOrigin
+    variantId: $variantId
+    molecularProfileId: $molecularProfileId
+    assertionId: $assertionId
+    organization: { ids: $organizationId, includeSubgroups: $includeSubgroups }
+    userId: $userId
+    phenotypeId: $phenotypeId
+    diseaseId: $diseaseId
+    therapyId: $therapyId
+    sourceId: $sourceId
+    clinicalTrialId: $clinicalTrialId
+    molecularProfileName: $molecularProfileName
+    status: $status
+    sortBy: $sortBy
+  ) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      hasPreviousPage
+      startCursor
+      endCursor
+    }
+    edges {
+      cursor
+      node {
+        ...EvidenceGridFields
+      }
+    }
+  }
+}
+
+fragment EvidenceGridFields on EvidenceItem {
+  id
+  name
+  link
+  disease {
+    id
+    name
+    link
+    deprecated
+  }
+  therapies {
+    id
+    name
+    link
+    deprecated
+  }
+  molecularProfile {
+    id
+    name
+    link
+    parsedName {
+      ...MolecularProfileParsedName
+    }
+    deprecated
+  }
+  status
+  flagged
+  therapyInteractionType
+  description
+  evidenceType
+  evidenceDirection
+  evidenceLevel
+  evidenceRating
+  significance
+  variantOrigin
+}

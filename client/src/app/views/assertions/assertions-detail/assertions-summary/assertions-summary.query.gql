@@ -1,0 +1,141 @@
+query AssertionSummary($assertionId: Int!) {
+  assertion(id: $assertionId) {
+    ...AssertionSummaryFields
+  }
+}
+
+fragment AssertionSummaryFields on Assertion {
+  id
+  name
+  summary
+  description
+  descriptionReplaceEidWithSource
+  descriptionWithTags {
+    ...parsedCommentFragment
+  }
+  descriptionWithNames
+  descriptionWithTagsReplaceEidWithSource {
+    ...parsedCommentFragment
+  }
+  descriptionWithNamesReplaceEidWithSource
+  status
+  variantOrigin
+  disease {
+    id
+    name
+    link
+    deprecated
+  }
+  molecularProfile {
+    id
+    name
+    link
+    parsedName {
+      ...MolecularProfileParsedName
+    }
+    deprecated
+    flagged
+  }
+  assertionType
+  assertionDirection
+  significance
+  therapies {
+    ncitId
+    name
+    link
+    id
+    deprecated
+  }
+  phenotypes {
+    id
+    name
+    link
+  }
+  therapyInteractionType
+  ampLevel
+  acmgCodes {
+    code
+    description
+  }
+  clingenCodes {
+    id
+    code
+    description
+  }
+  nccnGuideline {
+    id
+    name
+  }
+  nccnGuidelineVersion
+  regulatoryApproval
+  regulatoryApprovalLastUpdated
+  fdaCompanionTest
+  fdaCompanionTestLastUpdated
+  flags(state: OPEN) {
+    totalCount
+  }
+  revisions(status: NEW) {
+    totalCount
+  }
+  comments {
+    totalCount
+  }
+  acceptanceEvent {
+    createdAt
+    originatingUser {
+      id
+      displayName
+      role
+      profileImagePath(size: 32)
+    }
+  }
+  ...assertionSubmissionActivity
+  submissionEvent {
+    createdAt
+    originatingUser {
+      id
+      displayName
+      role
+      profileImagePath(size: 32)
+    }
+  }
+  rejectionEvent {
+    createdAt
+    originatingUser {
+      id
+      displayName
+      role
+      profileImagePath(size: 32)
+    }
+  }
+  activeApprovals: approvals(status: ACTIVE) {
+    totalCount
+    nodes {
+      id
+      status
+      organization {
+        id
+        name
+        isApprovedVcep
+        isClinvarSubmitter
+      }
+      lastReviewed
+      clinvarAccession
+    }
+  }
+  requiresReviewApprovals: approvals(status: REQUIRES_REVIEW) {
+    totalCount
+    nodes {
+      id
+      status
+      organization {
+        id
+        name
+        isApprovedVcep
+        isClinvarSubmitter
+      }
+      lastReviewed
+      clinvarAccession
+    }
+  }
+}

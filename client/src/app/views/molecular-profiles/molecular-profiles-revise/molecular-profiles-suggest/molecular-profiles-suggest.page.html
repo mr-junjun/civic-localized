@@ -1,0 +1,5 @@
+<ng-container *ngIf="molecularProfileId; else loadingMp">
+  <cvc-mp-revise-form
+    [molecularProfileId]="molecularProfileId"></cvc-mp-revise-form>
+</ng-container>
+<ng-template #loadingMp>Loading Molecular Profile...</ng-template>

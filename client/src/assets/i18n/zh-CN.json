@@ -1,0 +1,294 @@
+{
+  "__meta__": {
+    "version": "1.0.0",
+    "description": "CIViC界面汉化字典",
+    "author": "小芯-龙虾",
+    "updated": "2026-04-24"
+  },
+
+  "SIDEBAR": {
+    "KNOWLEDGEBASE": "知识库",
+    "CURATION": "审编",
+    "COMMUNITY": "社区",
+    "RESOURCES": "资源",
+    "KNOW": "知识",
+    "CURATE": "审编",
+    "COMM": "社区",
+    "RES": "资源"
+  },
+
+  "NAVIGATION": {
+    "Assertions": "断言",
+    "Evidence": "证据",
+    "Molecular Profiles": "分子特征",
+    "Features": "基因特征",
+    "Variants": "变异",
+    "Variant Groups": "变异组",
+    "Clinical Trials": "临床试验",
+    "Diseases": "疾病",
+    "Therapies": "药物",
+    "Phenotypes": "表型",
+    "Sources": "文献来源",
+    "Variant Types": "变异类型",
+    "Activity": "动态",
+    "Queues": "队列",
+    "Pending Queues": "待处理队列",
+    "Contributors": "贡献者",
+    "Users": "用户",
+    "Organizations": "组织",
+    "Data Releases": "数据发布",
+    "Data Licensing": "数据许可",
+    "AI Integrations": "AI集成"
+  },
+
+  "HEADER": {
+    "Home": "首页",
+    "About CIViC": "关于CIViC",
+    "About": "关于",
+    "Help": "帮助",
+    "Documentation": "文档",
+    "Search": "搜索"
+  },
+
+  "TABLE_COLUMNS": {
+    "Variant": "变异",
+    "Type": "类型",
+    "Feature": "基因特征",
+    "Feature Type": "特征类型",
+    "Variant Aliases": "变异别名",
+    "Variant Types": "变异类型",
+    "Diseases": "相关疾病",
+    "Therapies": "相关药物",
+    "Count": "证据数",
+    "Evidence Count": "证据数量",
+    "Gene": "基因",
+    "Position": "位置",
+    "Reference": "参考碱基",
+    "Alternate": "变异碱基",
+    "Status": "状态",
+    "Submitted": "已提交",
+    "Accepted": "已接受",
+    "Rejected": "已拒绝"
+  },
+
+  "DETAIL_PAGES": {
+    "Summary": "摘要",
+    "Evidence Items": "证据条目",
+    "Assertions": "断言",
+    "Clinical Trials": "临床试验",
+    "Coordinates": "坐标",
+    "Aliases": "别名",
+    "Aliases:": "别名：",
+    "Last Reviewed": "最后审核",
+    "Last Reviewed:": "最后审核：",
+    "Evidence Score": "证据评分",
+    "Evidence Score:": "证据评分："
+  },
+
+  "EVIDENCE": {
+    "Evidence Type": "证据类型",
+    "Evidence Direction": "证据方向",
+    "Evidence Level": "证据等级",
+    "Significance": "临床意义",
+    "Therapy": "药物",
+    "Therapy Interaction Type": "药物相互作用类型",
+    "Disease": "疾病",
+    "Clinical Trial": "临床试验",
+    "Source": "来源",
+    "Citation": "引用",
+    "Evidence Statement": "证据描述",
+    
+    "Predictive": "预测性",
+    "Diagnostic": "诊断性",
+    "Prognostic": "预后性",
+    "Predisposing": "易感性",
+    "Functional": "功能性",
+    "Oncogenic": "致癌性",
+    
+    "Supports": "支持",
+    "Does Not Support": "不支持",
+    
+    "Sensitivity/Response": "敏感/响应",
+    "Resistance": "耐药",
+    "Adverse Response": "不良反应",
+    "Reduced Sensitivity": "敏感性降低",
+    "Positive": "阳性",
+    "Negative": "阴性",
+    "Better Outcome": "预后较好",
+    "Poor Outcome": "预后较差",
+    "Pathogenic": "致病",
+    "Likely Pathogenic": "可能致病",
+    "Benign": "良性",
+    "Likely Benign": "可能良性",
+    "Uncertain Significance": "意义不明",
+    
+    "A": "A级",
+    "B": "B级",
+    "C": "C级",
+    "D": "D级",
+    "E": "E级"
+  },
+
+  "FORMS": {
+    "Submit New Variant": "提交新变异",
+    "Add New": "新增",
+    "Edit": "编辑",
+    "Delete": "删除",
+    "Save": "保存",
+    "Cancel": "取消",
+    "Submit": "提交",
+    "Submit Evidence": "提交证据",
+    "Suggest Revision": "建议修订",
+    "Add Comment": "添加评论",
+    "Flag": "标记",
+    "Resolve Flag": "解决标记",
+    
+    "Name": "名称",
+    "Description": "描述",
+    "Gene": "基因",
+    "HGVS Expression": "HGVS表达",
+    "Reference Build": "参考基因组",
+    "Chromosome": "染色体",
+    "Start Position": "起始位置",
+    "End Position": "终止位置",
+    "Reference Allele": "参考等位基因",
+    "Variant Allele": "变异等位基因",
+    
+    "Required field": "必填项",
+    "Invalid format": "格式无效"
+  },
+
+  "ACTIONS": {
+    "View": "查看",
+    "Edit": "编辑",
+    "Delete": "删除",
+    "Download": "下载",
+    "Export": "导出",
+    "Import": "导入",
+    "Filter": "筛选",
+    "Sort": "排序",
+    "Refresh": "刷新",
+    "Load More": "加载更多",
+    "Collapse": "收起",
+    "Expand": "展开",
+    "Show More": "显示更多",
+    "Show Less": "显示更少",
+    "Clear Filters": "清除筛选",
+    "Apply Filters": "应用筛选"
+  },
+
+  "STATUS": {
+    "Submitted": "已提交",
+    "Accepted": "已接受",
+    "Rejected": "已拒绝",
+    "Draft": "草稿",
+    "Under Review": "审核中",
+    "Changes Requested": "需要修改",
+    "Flagged": "已标记"
+  },
+
+  "MESSAGES": {
+    "Loading...": "加载中...",
+    "No results found": "未找到结果",
+    "No data": "暂无数据",
+    "Error loading data": "数据加载失败",
+    "Successfully saved": "保存成功",
+    "Successfully deleted": "删除成功",
+    "Are you sure?": "确定吗？",
+    "This action cannot be undone": "此操作无法撤销",
+    "You must be logged in to perform this action": "请先登录后再执行此操作",
+    "Session expired. Please log in again.": "会话已过期，请重新登录"
+  },
+
+  "VARIANT_TYPES": {
+    "missense_variant": "错义变异",
+    "nonsense_variant": "无义变异",
+    "frameshift_variant": "移码变异",
+    "inframe_insertion": "框内插入",
+    "inframe_deletion": "框内缺失",
+    "splice_site_variant": "剪接位点变异",
+    "stop_lost": "终止密码丢失",
+    "start_lost": "起始密码丢失",
+    "synonymous_variant": "同义变异",
+    "transcript_fusion": "转录本融合",
+    "gene_fusion": "基因融合",
+    "copy_number_gain": "拷贝数增加",
+    "copy_number_loss": "拷贝数缺失",
+    "wild_type": "野生型",
+    "complex_molecular_profile": "复合分子特征"
+  },
+
+  "FEATURE_TYPES": {
+    "Gene": "基因",
+    "Fusion": "融合基因",
+    "Region": "区域"
+  },
+
+  "USER_ROLES": {
+    "Admin": "管理员",
+    "Editor": "编辑",
+    "Curator": "审编者",
+    "Viewer": "查看者"
+  },
+
+  "DATE_LABELS": {
+    "Created": "创建",
+    "Updated": "更新",
+    "Last Updated": "最后更新",
+    "days ago": "天前",
+    "hours ago": "小时前",
+    "minutes ago": "分钟前"
+  },
+
+  "NCCN": {
+    "NCCN Guideline": "NCCN指南",
+    "NCCN Guideline Version": "NCCN指南版本",
+    "Not Applicable": "不适用"
+  },
+
+  "FDA": {
+    "FDA Approval": "FDA批准",
+    "FDA Companion Test": "FDA伴随诊断",
+    "Companion Diagnostic": "伴随诊断"
+  },
+
+  "CLINVAR": {
+    "ClinVar ID": "ClinVar ID",
+    "ClinVar Submission": "ClinVar提交"
+  },
+
+  "ACMG": {
+    "ACMG Code": "ACMG代码",
+    "Pathogenic_Strong": "强致病证据",
+    "Pathogenic_Moderate": "中等致病证据",
+    "Pathogenic_Supporting": "支持致病证据",
+    "Benign_Strong": "强良性证据",
+    "Benign_Supporting": "支持良性证据"
+  },
+
+  "AMP": {
+    "Tier I - Level A": "I级-A等",
+    "Tier I - Level B": "I级-B等",
+    "Tier II - Level C": "II级-C等",
+    "Tier II - Level D": "II级-D等",
+    "Tier III": "III级",
+    "Tier IV": "IV级"
+  },
+
+  "LOGIN": {
+    "Sign In": "登录",
+    "Sign Out": "退出",
+    "Sign Up": "注册",
+    "Email": "邮箱",
+    "Password": "密码",
+    "Forgot Password?": "忘记密码？",
+    "Remember Me": "记住我"
+  },
+
+  "FOOTER": {
+    "CIViC is an open source project": "CIViC是一个开源项目",
+    "Licensed under": "许可证",
+    "Public Domain": "公有领域",
+    "CC0 1.0 Universal": "CC0 1.0通用"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "__meta__": {
+    "version": "1.0.0",
+    "description": "CIViC English fallback dictionary"
+  },
+  "SIDEBAR": {
+    "KNOWLEDGEBASE": "KNOWLEDGEBASE",
+    "CURATION": "CURATION",
+    "COMMUNITY": "COMMUNITY",
+    "RESOURCES": "RESOURCES"
+  },
+  "NAVIGATION": {
+    "Assertions": "Assertions",
+    "Evidence": "Evidence",
+    "Molecular Profiles": "Molecular Profiles",
+    "Features": "Features",
+    "Variants": "Variants",
+    "Variant Groups": "Variant Groups",
+    "Clinical Trials": "Clinical Trials",
+    "Diseases": "Diseases",
+    "Therapies": "Therapies",
+    "Phenotypes": "Phenotypes",
+    "Sources": "Sources",
+    "Variant Types": "Variant Types",
+    "Activity": "Activity",
+    "Queues": "Queues",
+    "Contributors": "Contributors",
+    "Organizations": "Organizations",
+    "Data Releases": "Data Releases"
+  }
+}

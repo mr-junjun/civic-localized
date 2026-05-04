@@ -1,0 +1,44 @@
+query CivicStats {
+  timepointStats {
+    assertions {
+      ...TimepointCount
+    }
+    diseases {
+      ...TimepointCount
+    }
+    therapies {
+      ...TimepointCount
+    }
+    evidenceItems {
+      ...TimepointCount
+    }
+    features {
+      ...TimepointCount
+    }
+    revisions {
+      ...TimepointCount
+    }
+    sources {
+      ...TimepointCount
+    }
+    users {
+      ...TimepointCount
+    }
+    variants {
+      ...TimepointCount
+    }
+    comments {
+      ...TimepointCount
+    }
+    molecularProfiles {
+      ...TimepointCount
+    }
+  }
+}
+
+fragment TimepointCount on TimePointCounts {
+  allTime
+  newThisMonth
+  newThisWeek
+  newThisYear
+}

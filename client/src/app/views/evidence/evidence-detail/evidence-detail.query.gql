@@ -1,0 +1,51 @@
+query EvidenceDetail($evidenceId: Int!) {
+  evidenceItem(id: $evidenceId) {
+    ...EvidenceDetailFields
+  }
+}
+
+fragment EvidenceDetailFields on EvidenceItem {
+  id
+  name
+  status
+  submissionEvent {
+    originatingUser {
+      id
+    }
+  }
+  molecularProfile {
+    id
+    name
+    link
+    deprecated
+    flagged
+  }
+  assertions {
+    id
+    name
+    link
+    flagged
+  }
+  flags(state: OPEN) {
+    totalCount
+  }
+  revisions(status: NEW) {
+    totalCount
+  }
+  comments {
+    totalCount
+  }
+  ...evidenceSubmissionActivity
+}
+
+fragment evidenceSubmissionActivity on EvidenceItem {
+  submissionActivity {
+    createdAt
+    parsedNote {
+      ...parsedCommentFragment
+    }
+    user {
+      ...commenterFields
+    }
+  }
+}

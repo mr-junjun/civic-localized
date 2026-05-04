@@ -1,0 +1,38 @@
+# 编译产物
+server/public/
+client/dist/
+
+# 日志和临时文件
+*.log
+log/
+tmp/
+*.swp
+*.swo
+
+# 环境配置（敏感信息）
+.env
+.env.local
+.env.*.local
+
+# 依赖目录（可通过 bundle install/yarn install 恢复）
+# server/vendor/bundle/
+# client/node_modules/
+
+# IDE 和编辑器
+.idea/
+.vscode/
+*.sublime-*
+
+# macOS
+.DS_Store
+
+# 备份文件
+*~
+*.bak
+
+# 密钥和凭证
+*.pem
+*.key
+config/secrets.yml
+config/master.key
+config/credentials.yml.enc

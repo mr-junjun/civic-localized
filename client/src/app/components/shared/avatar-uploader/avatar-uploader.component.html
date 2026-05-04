@@ -1,0 +1,15 @@
+<input
+  #profileImage
+  type="file"
+  accept="image/*"
+  style="display: none"
+  (change)="processProfileImage(profileImage.files)" />
+
+<button
+  nz-button
+  nzSize="small"
+  nzType="primary"
+  nzBlock
+  (click)="profileImage.click()">
+  Update Image
+</button>

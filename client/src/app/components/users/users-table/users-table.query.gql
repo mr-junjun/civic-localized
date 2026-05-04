@@ -1,0 +1,51 @@
+query UsersBrowse(
+  $first: Int
+  $last: Int
+  $before: String
+  $after: String
+  $userName: String
+  $orgName: OrganizationFilter
+  $userRole: UserRole
+  $sortBy: UsersSort
+) {
+  browseUsers(
+    first: $first
+    last: $last
+    before: $before
+    after: $after
+    name: $userName
+    organization: $orgName
+    role: $userRole
+    sortBy: $sortBy
+  ) {
+    pageInfo {
+      endCursor
+      hasNextPage
+      hasPreviousPage
+      startCursor
+    }
+    totalCount
+    edges {
+      cursor
+      node {
+        ...UserBrowseTableRowFields
+      }
+    }
+  }
+}
+
+fragment UserBrowseTableRowFields on BrowseUser {
+  id
+  name
+  displayName
+  username
+  organizations {
+    id
+    name
+  }
+  role
+  evidenceCount
+  revisionCount
+  profileImagePath(size: 64)
+  mostRecentActivityTimestamp
+}

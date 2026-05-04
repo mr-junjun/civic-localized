@@ -1,0 +1,63 @@
+name: Build CIViC Frontend
+
+on:
+  workflow_call:
+    inputs:
+      branch:
+        required: true
+        type: string
+
+jobs:
+  build_frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          working-directory: ./server
+          bundler-cache: true
+          ruby-version: '4.0.1'
+
+      - name: Setup node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - run: npm install -g yarn
+        working-directory: ./client
+
+      - run: yarn install --frozen-lockfile
+        working-directory: ./client
+
+      - run: rm -f public/*.js
+        working-directory: ./server
+
+      - run: yarn build
+        working-directory: ./client
+
+      - run: bundle exec rails assets:precompile
+        working-directory: ./server
+        env:
+          RAILS_ENV: production
+          SECRET_KEY_BASE_DUMMY: 1
+
+      - run: bundle exec rake rails_schema:generate
+        working-directory: ./server
+        env:
+          SECRET_KEY_BASE_DUMMY: 1
+
+      - if: ${{ inputs.branch == 'staging' }}
+        run: mv -f lib/assets/favicon.staging.ico public/favicon.ico
+        working-directory: ./server
+
+      - name: Commit and push build
+        uses: EndBug/add-and-commit@v9
+        with:
+          add: server/public/*
+          push: origin ${{ inputs.branch }}
+          message: Automated frontend build

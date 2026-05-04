@@ -1,0 +1,76 @@
+query AssertionPopover($assertionId: Int!) {
+  assertion(id: $assertionId) {
+    ...assertionPopover
+  }
+}
+
+fragment assertionPopover on Assertion {
+  id
+  name
+  status
+  summary
+  description
+  assertionType
+  assertionDirection
+  significance
+  variantOrigin
+  ampLevel
+  acmgCodes {
+    code
+    description
+  }
+  clingenCodes {
+    code
+    description
+  }
+  nccnGuideline {
+    id
+    name
+  }
+  nccnGuidelineVersion
+  regulatoryApproval
+  fdaCompanionTest
+  therapies {
+    id
+    name
+    link
+    deprecated
+  }
+  therapyInteractionType
+  disease {
+    id
+    name
+    link
+    deprecated
+  }
+  phenotypes {
+    id
+    name
+    link
+  }
+  molecularProfile {
+    id
+    name
+    link
+    parsedName {
+      ...MolecularProfileParsedName
+    }
+    deprecated
+    flagged
+  }
+  flags(state: OPEN) {
+    totalCount
+  }
+  revisions(status: NEW) {
+    totalCount
+  }
+  comments {
+    totalCount
+  }
+  approvals(status: ACTIVE) {
+    totalCount
+    nodes {
+      ...approvalListNode
+    }
+  }
+}

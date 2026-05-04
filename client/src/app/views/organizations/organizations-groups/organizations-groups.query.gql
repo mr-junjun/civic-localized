@@ -1,0 +1,38 @@
+query OrganizationGroups($organizationId: Int!) {
+  organization(id: $organizationId) {
+    subGroups {
+      ...OrganizationGroupsFields
+    }
+  }
+}
+
+fragment OrganizationGroupsFields on Organization {
+  id
+  name
+  url
+  description
+  profileImagePath(size: 128)
+  subGroups {
+    id
+    name
+    url
+  }
+  ranks {
+    commentsRank {
+      rank
+      actionCount
+    }
+    moderationRank {
+      rank
+      actionCount
+    }
+    revisionsRank {
+      rank
+      actionCount
+    }
+    submissionsRank {
+      rank
+      actionCount
+    }
+  }
+}

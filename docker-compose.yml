@@ -1,0 +1,117 @@
+version: '3.8'
+
+services:
+  # Elasticsearch搜索引擎 (用于browse*查询)
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.13.4
+    container_name: civic-elasticsearch
+    environment:
+      - discovery.type=single-node
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+      - xpack.security.enabled=false
+    volumes:
+      - civic_es_data:/usr/share/elasticsearch/data
+    ports:
+      - "9200:9200"
+      - "9300:9300"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s http://localhost:9200/_cluster/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+
+  # PostgreSQL数据库
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: civic-postgres
+    environment:
+      POSTGRES_USER: civic
+      POSTGRES_PASSWORD: civic2026
+      POSTGRES_DB: civic_development
+    volumes:
+      - civic_pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U civic"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Rails后端
+  backend:
+    image: ruby:3.3-slim
+    container_name: civic-backend
+    environment:
+      RAILS_ENV: development
+      DATABASE_URL: postgres://civic:civic2026@postgres:5432/civic_development
+      ELASTICSEARCH_URL: http://elasticsearch:9200
+      RAILS_LOG_TO_STDOUT: "true"
+      BUNDLE_PATH: /bundle
+    volumes:
+      - ./server:/rails
+      - civic_bundle:/bundle
+      - civic_backend_tmp:/rails/tmp
+      - civic_backend_log:/rails/log
+    working_dir: /rails
+    ports:
+      - "3001:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      elasticsearch:
+        condition: service_healthy
+    command: >
+      bash -c "
+        echo '=== 安装系统依赖(最小化) ===' &&
+        apt-get update &&
+        apt-get install -y --no-install-recommends libpq5 curl git &&
+        echo '=== 安装Bundler ===' &&
+        gem install bundler --no-document &&
+        echo '=== 安装Ruby Gems(使用预编译pg) ===' &&
+        bundle config set force_ruby_platform true &&
+        bundle install --jobs 4 &&
+        echo '=== 初始化数据库 ===' &&
+        bundle exec rails db:create || true &&
+        bundle exec rails db:schema:load || true &&
+        echo '=== 启动Rails ===' &&
+        exec bundle exec rails s -b 0.0.0.0 -p 3000
+      "
+
+  # 前端 (Angular开发服务器)
+  frontend:
+    image: node:22-alpine
+    container_name: civic-frontend
+    working_dir: /app
+    volumes:
+      - ./client:/app
+      - civic_node_modules:/app/node_modules
+    ports:
+      - "4200:4200"
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+      - NODE_OPTIONS=--max-old-space-size=4096
+    command: >
+      sh -c "
+        npm config set registry https://registry.npmmirror.com &&
+        npm install -g yarn --force &&
+        yarn config set registry https://registry.npmmirror.com &&
+        yarn install --network-timeout 600000 &&
+        yarn start --host 0.0.0.0 --port 4200
+      "
+    depends_on:
+      - backend
+
+volumes:
+  civic_postgres_data:
+  civic_pgdata:
+    external: true
+  civic_bundle:
+  civic_backend_tmp:
+  civic_backend_log:
+  civic_node_modules:
+  civic_es_data:

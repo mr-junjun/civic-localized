@@ -1,0 +1,41 @@
+# CIViC 多数据库配置
+# 官方数据(civic_development) + 本地数据(civic_local)
+
+default: &default
+  adapter: postgresql
+  pool: 5
+  encoding: unicode
+  host: localhost
+  username: civic
+  password: civic2026
+
+development:
+  primary:
+    <<: *default
+    database: civic_development
+  local:
+    <<: *default
+    database: civic_local
+    migrations_paths: db/local_migrate
+
+test:
+  primary:
+    <<: *default
+    database: civic_test
+  local:
+    <<: *default
+    database: civic_local_test
+    migrations_paths: db/local_migrate
+
+production:
+  primary:
+    <<: *default
+    pool: 20
+    database: <%= Rails.application.credentials.dig(:database, :name) || 'civic_production' %>
+    username: <%= Rails.application.credentials.dig(:database, :username) %>
+    password: <%= Rails.application.credentials.dig(:database, :password) %>
+  local:
+    <<: *default
+    pool: 5
+    database: civic_local
+    migrations_paths: db/local_migrate

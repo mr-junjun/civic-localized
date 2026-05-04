@@ -1,0 +1,92 @@
+<nz-list
+  nzBordered="false"
+  nzSplit="false">
+  <!-- 本地用户登录（优先显示） -->
+  <nz-list-item>
+    <button
+      nz-button
+      nzBlock
+      nzType="primary"
+      nzSize="large"
+      nzShape="round"
+      (click)="localLogin()">
+      <i nz-icon nzType="user"></i>
+      本地用户登录
+    </button>
+  </nz-list-item>
+  
+  <!-- 分隔线 -->
+  <nz-list-item style="padding: 8px 0;">
+    <div style="width: 100%; text-align: center; color: #999; font-size: 12px;">
+      ─── 第三方账号登录 ───
+    </div>
+  </nz-list-item>
+  
+  <nz-list-item>
+    <form
+      action="/api/auth/google_oauth2?origin={{ location }}"
+      method="post">
+      <input
+        type="hidden"
+        name="authenticity_token"
+        value="{{ xsrfToken }}" />
+      <button
+        type="submit"
+        nz-button
+        nzBlock
+        nzType="default"
+        nzSize="large"
+        nzShape="round">
+        <i
+          nz-icon
+          nzType="google"></i>
+        Sign In with a Google Account
+      </button>
+    </form>
+  </nz-list-item>
+  <nz-list-item>
+    <form
+      action="/api/auth/orcid?origin={{ location }}"
+      method="post">
+      <input
+        type="hidden"
+        name="authenticity_token"
+        value="{{ xsrfToken }}" />
+      <button
+        type="submit"
+        nz-button
+        nzBlock
+        nzType="default"
+        nzSize="large"
+        nzShape="round">
+        <img
+          src="assets/images/orcid-logo.svg"
+          class="orcid-logo"
+          alt="ORCID Logo" />
+        Sign In with an ORCID Account
+      </button>
+    </form>
+  </nz-list-item>
+  <nz-list-item>
+    <form
+      action="/api/auth/github?origin={{ location }}"
+      method="post">
+      <input
+        type="hidden"
+        name="authenticity_token"
+        value="{{ xsrfToken }}" />
+      <button
+        type="submit"
+        nz-button
+        nzBlock
+        nzType="default"
+        nzSize="large"
+        nzShape="round">
+        <i
+          nz-icon
+          nzType="github"></i>
+        Sign In with a Github Account
+      </button>
+    </form>
+  </nz-list-item>
+</nz-list>
